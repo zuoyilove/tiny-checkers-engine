@@ -5,7 +5,8 @@ ST=[None]*64;V=[0,0,2,4,7,11,16,0];P=[0]*64
 for s in range(64):
  r,f=divmod(s,8)
  ST[s]=[s+u*8+v if 0<=r+u<8 and 0<=f+v<8 else-1 for(u,v)in((1,-1),(1,1),(-1,1),(-1,-1))]
- P[s]=V[r]+(3 if 1<r<6 and 1<f<6 else 0)+(4+4*(f in(2,6))if r==0 else 0)
+ P[s]=V[r]+(3 if 1<r<6 and 1<f<6 else 0)
+ if r==0:P[s]+=4+4*(f in(2,6))
 P2=P[::-1]
 M=100000;TT={};N=[0];L=[0];F=[0]
 def it(B,W,K):
@@ -75,10 +76,8 @@ def sr(st,sd,d,a,b):
  a0=a;bs=-M-1;bm=mv[0]
  for i,v in enumerate(mv):
   st2=mk(st,sd,v[1],v[2],v[3])
-  if i==0:s=-sr(st2,sd^1,d-1,-b,-a)
-  else:
-   s=-sr(st2,sd^1,d-1,-a-1,-a)
-   if a<s<b:s=-sr(st2,sd^1,d-1,-b,-a)
+  s=-sr(st2,sd^1,d-1,-b,-a)if i==0 else-sr(st2,sd^1,d-1,-a-1,-a)
+  if i and a<s<b:s=-sr(st2,sd^1,d-1,-b,-a)
   if F[0]:return 0
   if s>bs:bs=s;bm=v
   if s>a:a=s
